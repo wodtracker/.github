@@ -35,4 +35,6 @@ Every change to this page is in its [history on GitHub](https://github.com/wodtr
 
 ## Contact
 
-Questions or requests: [open an issue](https://github.com/wodtracker/.github/issues/new) in this repository.
+Questions or requests: please use [GitHub Discussions](https://github.com/wodtracker/.github/discussions) or [open an issue](https://github.com/wodtracker/.github/issues/new) in this repository, so the answer helps others too. Both are public.
+
+For anything private, such as a request about your own data, email [peter@peterwood.dev](mailto:peter@peterwood.dev).
