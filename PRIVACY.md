@@ -27,9 +27,19 @@ We use these logs only to troubleshoot and protect the sites. We don't combine t
 
 ## Android app (not yet released)
 
-The first version is designed to keep your workout results on your phone only, with no account and nothing sent to us. We'll update this page before the app is released, and before any of the following ship:
+The first version is built but not released. There is no Play Store listing, and only members install test builds. This is what it does today:
 
-- **Accounts and cloud backup:** what we store, where, and how to delete it
+- **Your results stay on your phone.** Results are saved in a database on the device. Each result holds the workout, the date you did it, Rx or scaled, your score, optional notes (up to 500 characters), and when it was saved and last edited. There is no name, email, account or device ID.
+- **Your lb/kg choice stays on your phone.** It is saved in the app's settings and is not included in backups.
+- **The app can't use the network.** It requests no Android permissions at all, not even internet access, so it can't send anything anywhere. Our build fails if any permission is added, whether by our code or by a library.
+- **The workout catalog is part of the app.** The app doesn't download it.
+- **No accounts, analytics, ads, trackers or crash reports.** The app uses only AndroidX, Jetpack Compose, Room and kotlinx libraries.
+- **Android backup is allowed.** The app lets Android back up the results database, and nothing else. If backup is on in your phone's settings, Android includes your results in the backup it keeps in your Google account, and copies them to a new phone when you transfer your data. That copy is between your phone and your Google account. We never receive it. You can turn backup off in your phone's settings.
+- **You can delete your data.** Open a result in the app and choose Delete. Uninstalling the app, or clearing its storage in Android settings, deletes everything from the phone. A backup copy in your Google account is managed in your Google account and phone settings.
+
+We'll update this page before the app is released, and before any of the following ship:
+
+- **Accounts and syncing your results to our servers:** what we store, where, and how to delete it
 - **Crash reports:** sent to an error tracker we host ourselves, so we can fix bugs. We'll list exactly what a report contains
 
 ## Changes
