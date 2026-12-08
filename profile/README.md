@@ -12,8 +12,8 @@ Log your workouts and track your PRs. WOD Tracker is an app for logging named wo
 
 ### What's coming
 
-1. **MVP (Android, on-device):** log named workouts or workouts of your own, write a result out as text when a number doesn't fit, see your history and your personal records for each workout (Rx and Scaled separately), and chart your last five results. No account needed
-2. **Accounts, sync and web:** sign in, back up your results, and view your history from any browser
+1. **MVP (Android, on-device):** log named workouts or workouts of your own, write a result out as text when a number doesn't fit, see your history and your personal records for each workout (Rx and Scaled separately). No account needed
+2. **Accounts, sync and web:** sign in, back up your results, chart your last five results, and view your history from any browser
 3. **Pro:** tools for athletes who want more than a log
 4. **Expansion:** more devices and more ways to stay motivated
 
