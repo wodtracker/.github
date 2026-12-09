@@ -29,12 +29,12 @@ We use these logs only to troubleshoot and protect the sites. We don't combine t
 
 The first version is built but not released. There is no Play Store listing, and only members install test builds. This is what it does today:
 
-- **Your results stay on your phone.** Results are saved in a database on the device. Each result holds the workout, the date you did it, Rx or scaled, your score, optional notes (up to 500 characters), and when it was saved and last edited. Instead of a number, you can write a result out as free text, up to 500 characters, which is saved with the result. The result itself has no name, email or device ID. An account is optional, and what it adds is below.
-- **Your custom workouts stay on your phone too.** You can create your own workouts: a name, an optional description and an optional score type. They are saved in the same database as your results, with when each was created and last edited.
+- **Your results are saved on your phone.** Results are saved in a database on the device. Each result holds the workout, the date you did it, Rx or scaled, your score, optional notes (up to 500 characters), and when it was saved and last edited. Instead of a number, you can write a result out as free text, up to 500 characters, which is saved with the result. A result holds the ID of the account you were signed in to when you logged it, or none if you were signed out, and no name, email or device ID. An account is optional, and what it adds is below.
+- **Your custom workouts are saved on your phone too.** You can create your own workouts: a name, an optional description and an optional score type. They are saved in the same database as your results, with when each was created and last edited.
 - **Personal records are worked out on the phone.** The app finds your best result for each workout, Rx and scaled separately, from the results already saved. It stores nothing more for this.
 - **Your lb/kg choice stays on your phone.** It is saved in the app's settings and is not included in backups.
 - **The workout catalog is part of the app.** The app doesn't download it.
-- **No analytics, ads or trackers.** Besides AndroidX (including Jetpack Compose, Room, WorkManager and Credential Manager) and kotlinx, the app uses Sentry's Android library for crash reports. It sends reports only to our own error tracker, never to Sentry's servers.
+- **No analytics, ads or trackers.** Besides AndroidX (including Jetpack Compose, Room, WorkManager and Credential Manager), kotlinx and OkHttp, the app uses Google's sign-in library for Sign in with Google and Sentry's Android library for crash reports. It sends crash reports only to our own error tracker, never to Sentry's servers.
 
 ### Permissions
 
@@ -47,7 +47,7 @@ The app works the same signed out. You can sign up and sign in with an email add
 
 - **Your session on the phone.** The app keeps the session token and a copy of your account details: your account ID, email address, whether the email is verified, whether you have a password and whether Google is linked. They are stored encrypted, under a key that stays in the phone's Android Keystore and can't be exported, in a private file of the app. The file is not in Android backups and doesn't move to a new phone, so you sign in again there.
 - **Sign in with Google.** The app uses Android's Credential Manager (part of Google Play services) to get a Google ID token for the account you pick. It sends that token only to api.wodtracker.app, which checks it with Google. The app keeps no Google token. Signing out also clears Credential Manager's state, so the next Google sign-in shows the account picker. What Google learns when you pick an account is covered by Google's own privacy policy.
-- **Signing out** deletes the session on the phone and on the service. Your results and custom workouts stay on the phone (see below).
+- **Signing out** deletes the session on the phone at once and asks the service to end it too. If the phone is offline at that moment, the session on the service stays until it expires. Your results and custom workouts stay on the phone (see below).
 - **You can delete your account** in the app. That deletes it, and everything backed up to it, on the service (see [Accounts and sync](#accounts-and-sync)).
 
 ### Backup and restore
@@ -66,12 +66,12 @@ The app works the same signed out. You can sign up and sign in with an email add
 
 - **The database** (`wodtracker.db`) holds your results and custom workouts, for every account that has been used on the phone, and, for each account, how far the backup has got and when it last ran.
 - **Android backup is allowed for the database only.** If backup is on in your phone's settings, Android includes the database in the backup it keeps in your Google account, and copies it to a new phone when you transfer your data. That copy is between your phone and your Google account. We never receive it. It includes the results of accounts that are signed out. You can turn backup off in your phone's settings.
-- **Not in Android backups:** the session file and your lb/kg choice.
-- **Nothing else is written to disk.** What the app keeps only in memory, such as the last request IDs and the last failure, is gone when the app closes.
+- **Not in Android backups:** the session file, your lb/kg choice and the library files above. Only the database is included.
+- **The app writes nothing else of its own.** What it keeps only in memory, such as the last request IDs and the last failure, is gone when the app closes. Two libraries keep files in the app's private storage: WorkManager's schedule for backup runs, and, in builds that send crash reports, Sentry's installation ID and any report waiting for a network.
 
 ### Request IDs and error screens
 
-Every call to our service carries a request ID the app makes for each thing you do. It is a UUIDv7, which is random apart from the time it was made. The service logs it with the method, route, status and time taken, as [Accounts and sync](#accounts-and-sync) says. When something fails, the error screen shows the last 8 characters as `Ref XXXX-XXXX`. If you tap Copy details, the app copies the full request ID, the time, the address called, the status and the app version to your clipboard. It never does this on its own.
+Every call to our service carries a request ID the app makes for each thing you do. It is a UUIDv7, which is random apart from the time it was made. The service logs it with the method, route, status and time taken, as [Accounts and sync](#accounts-and-sync) says. When something fails, the error screen shows the last 8 characters as `Ref XXXX-XXXX`. If you tap Copy details, the app copies the full request ID, the time, the method and route called, the status and the app version to your clipboard. It never does this on its own.
 
 ### Crash and error reports
 
@@ -91,13 +91,13 @@ Every call to our service carries a request ID the app makes for each thing you 
   - the app: its package name, version and build, which permissions it has and whether they are granted, and whether it was installed from a store (and which) or sideloaded;
   - your language and time zone;
   - a short trail of recent app events, such as screens opened, the app going to the background, network changes and low-memory warnings. Our app removes query strings from anything in it and drops bodies, headers and cookies;
-  - a random installation ID, which the library saves in a private file of the app and uses as the report's user ID. It is not linked to your account, and it goes when you clear the app's data or uninstall.
+  - a random installation ID, which the library saves in a private file of the app and uses as the report's user ID and device ID. It is not linked to your account, and it goes when you clear the app's data or uninstall.
 - **IP address:** the app doesn't put your IP address in a report, and the library's setting that would do so is off. A report still reaches our server over the internet, so the server sees your IP address like any request. Our error tracker stores the address a report came from, shortened (the last part removed) so that it doesn't point to one connection.
 - **How long:** reports are kept for 90 days, like the service's own error reports (see [Accounts and sync](#accounts-and-sync)).
 
 ### Deleting your data
 
-- Open a result in the app and choose Delete, or do the same for a custom workout, which deletes its results too. The score, written-out text, notes, name and description are erased. The app keeps a small record that the item was deleted, so backup can pass the delete on to your other phones. For a result it holds the ID, workout, score type, date, Rx or scaled, and times. For a custom workout it holds the ID and times.
+- Open a result in the app and choose Delete, or do the same for a custom workout, which deletes its results too. The score, written-out text, notes, name and description are erased. The app keeps a small record that the item was deleted, so backup can pass the delete on to your other phones. For a result it holds the ID, the account, workout, score type, date, Rx or scaled, and times. For a custom workout it holds the ID, the account and times.
 - Uninstalling the app, or clearing its storage in Android settings, deletes everything from the phone, those records and the session included. A backup copy in your Google account is managed in your Google account and phone settings. A backup on our service is deleted by deleting your account.
 
 ## Accounts and sync
