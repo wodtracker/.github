@@ -75,23 +75,24 @@ Every call to our service carries a request ID the app makes for each thing you 
 
 ### Crash and error reports
 
-- **Only builds set up for it send them, and today none does.** When one does, it sends what is listed here to GlitchTip, an error tracker we host ourselves, using Sentry's Android library. 
+- **Only builds set up for it send them, and today none does.** When one does, it sends what is listed here to GlitchTip, an error tracker we host ourselves, using Sentry's Android library.
 - **What the app reports:**
   - an uncaught crash;
+  - the app freezing, when Android reports it as not responding. On Android 11 and later the report is sent the next time the app starts, and holds Android's record of where the app's threads were stuck (code locations only, no content);
   - a response from our service that the app can't read;
   - from backup: a rejected upload (HTTP 422), downloaded rows the app can't store, and, once per backup run, an ID conflict (HTTP 409).
-  
+
   It doesn't report being offline, being signed out (401), or errors you can fix yourself. Server errors (5xx) are reported by the service itself.
-- **What a report holds:** the error and where in the app it happened, the app version, whether it is a production or development build, and for a failed call its request ID, method, route and status. Every report also holds the last 5 request IDs. For a backup problem it holds the random IDs of the rows involved and the names of the fields or a reason, never what is in a row.
+- **What a report holds:** the error and where in the app it happened, the app version, whether it is a production or development build, and for a failed call its request ID, method, route and status. Every report also holds the last 5 request IDs. For a backup problem it holds the random IDs of the rows involved and the names of the fields or a reason, never what is in a row and never our service's error messages.
 - **What a report never holds:** request or response bodies, the sign-in header, tokens, passwords, email codes, email addresses, query strings or cookies. The app removes query strings from addresses, including inside messages and error text, and drops bodies, headers and cookies before sending. No screenshots, no view hierarchy, no performance tracing and no session tracking.
 - **What Sentry's library adds by itself,** even with its personal-data option off. We checked this against the library's source, version 8.67.0:
   - the device: manufacturer, brand, model, architecture, screen size and density, processor count and speed, memory and storage sizes and how much is free, battery level and charging, orientation, whether it is an emulator, whether it is online and the connection type, and when it booted;
   - the system: Android name, version and build, kernel version, and whether the phone looks rooted;
   - the app: its package name, version and build, which permissions it has and whether they are granted, and whether it was installed from a store (and which) or sideloaded;
   - your language and time zone;
-  - a short trail of recent app events, such as screens opened, the app going to the background, network changes and low-memory warnings;
+  - a short trail of recent app events, such as screens opened, the app going to the background, network changes and low-memory warnings. Our app removes query strings from anything in it and drops bodies, headers and cookies;
   - a random installation ID, which the library saves in a private file of the app and uses as the report's user ID. It is not linked to your account, and it goes when you clear the app's data or uninstall.
-- **IP address:** the app doesn't put your IP address in a report, and the library's setting that would do so is off. A report still reaches our server over the internet, so the server sees your IP address like any request. We haven't confirmed whether the error tracker stores it.
+- **IP address:** the app doesn't put your IP address in a report, and the library's setting that would do so is off. A report still reaches our server over the internet, so the server sees your IP address like any request. Our error tracker stores the address a report came from, shortened (the last part removed) so that it doesn't point to one connection.
 - **How long:** reports are kept for 90 days, like the service's own error reports (see [Accounts and sync](#accounts-and-sync)).
 
 ### Deleting your data
