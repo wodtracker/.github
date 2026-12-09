@@ -66,8 +66,8 @@ The app works the same signed out. You can sign up and sign in with an email add
 
 - **The database** (`wodtracker.db`) holds your results and custom workouts, for every account that has been used on the phone, and, for each account, how far the backup has got and when it last ran.
 - **Android backup is allowed for the database only.** If backup is on in your phone's settings, Android includes the database in the backup it keeps in your Google account, and copies it to a new phone when you transfer your data. That copy is between your phone and your Google account. We never receive it. It includes the results of accounts that are signed out. You can turn backup off in your phone's settings.
-- **Not in Android backups:** the session file, your lb/kg choice and the library files above. Only the database is included.
 - **The app writes nothing else of its own.** What it keeps only in memory, such as the last request IDs and the last failure, is gone when the app closes. Two libraries keep files in the app's private storage: WorkManager's schedule for backup runs, and, in builds that send crash reports, Sentry's installation ID and any report waiting for a network.
+- **Not in Android backups:** the session file, your lb/kg choice and the library files above. Only the database is included.
 
 ### Request IDs and error screens
 
