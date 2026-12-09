@@ -14,7 +14,7 @@ The website, workouts wiki and roadmap come in a copper-and-black look, with lig
 
 ### What's coming
 
-1. **MVP (Android, on-device):** log named workouts or workouts of your own, write a result out as text when a number doesn't fit, see your history and your personal records for each workout (Rx and Scaled separately). No account needed
+1. **MVP (Android, on-device):** log named workouts or workouts of your own, write a result out as text when a number doesn't fit, see your history and your personal records for each workout (Rx and Scaled separately). No account needed, but you can add one, with email or Google, to back up your results and restore them on another phone
 2. **Accounts, sync and web:** sign in, back up your results, chart your last five results, and view your history from any browser
 3. **Pro:** tools for athletes who want more than a log
 4. **Expansion:** more devices and more ways to stay motivated
