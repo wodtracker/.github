@@ -2,6 +2,8 @@
 
 Log your workouts and track your PRs. WOD Tracker is an app for logging named workouts like Fran and Murph, seeing your history, and charting your progress. The Android app is in the works; the website and workouts wiki are live now.
 
+The website, workouts wiki and roadmap come in a copper-and-black look, with light and dark themes that follow your device.
+
 | | |
 |---|---|
 | 🏠 Website | [wodtracker.app](https://wodtracker.app) |
