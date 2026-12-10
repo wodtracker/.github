@@ -128,4 +128,4 @@ Every change to this policy is in its [history on GitHub](https://github.com/wod
 
 Questions or requests: please use [GitHub Discussions](https://github.com/wodtracker/.github/discussions) or [open an issue](https://github.com/wodtracker/.github/issues/new) in wodtracker/.github, so the answer helps others too. Both are public.
 
-For anything private, such as a request about your own data, email [peter@peterwood.dev](mailto:peter@peterwood.dev).
+For anything private, such as a request about your own data, email [peter@wodtracker.app](mailto:peter@wodtracker.app).
