@@ -1,6 +1,6 @@
 # Privacy
 
-What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-09.
+What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-10.
 
 We run WOD Tracker on servers we manage ourselves. We don't sell data, show ads, or use third-party analytics or trackers.
 
@@ -66,8 +66,9 @@ The app works the same signed out. You can sign up and sign in with an email add
 
 - **The database** (`wodtracker.db`) holds your results and custom workouts, for every account that has been used on the phone, and, for each account, how far the backup has got and when it last ran.
 - **Android backup is allowed for the database only.** If backup is on in your phone's settings, Android includes the database in the backup it keeps in your Google account, and copies it to a new phone when you transfer your data. That copy is between your phone and your Google account. We never receive it. It includes the results of accounts that are signed out. You can turn backup off in your phone's settings.
-- **The app writes nothing else of its own.** What it keeps only in memory, such as the last request IDs and the last failure, is gone when the app closes. Two libraries keep files in the app's private storage: WorkManager's schedule for backup runs, and, in builds that send crash reports, Sentry's installation ID and any report waiting for a network.
-- **Not in Android backups:** the session file, your lb/kg choice and the library files above. Only the database is included.
+- **One short-lived file after some updates.** After an update from a version older than v0.1.42 (to v0.1.46 or later), if you were signed in and the app finds results or custom workouts logged without an account, it saves a private file (`upgrade_offer`) that holds one thing: the ID of the account you were signed in to. The app uses it to ask once whether to add those results and custom workouts to that account, even if the database was updated in the background (for example by a backup run) before you opened the app. The file is deleted the next time the app opens, whether or not it then shows the question. It is also deleted when you choose Add or Not now, sign out or sign in.
+- **Besides that, the app writes nothing else of its own.** What it keeps only in memory, such as the last request IDs and the last failure, is gone when the app closes. Two libraries keep files in the app's private storage: WorkManager's schedule for backup runs, and, in builds that send crash reports, Sentry's installation ID and any report waiting for a network.
+- **Not in Android backups:** the session file, your lb/kg choice, the `upgrade_offer` file and the library files above. Only the database is included.
 
 ### Request IDs and error screens
 
@@ -121,10 +122,10 @@ The service that holds accounts and synced results is used by the Android app. W
 
 ## Changes
 
-Every change to this page is in its [history on GitHub](https://github.com/wodtracker/.github/commits/main/PRIVACY.md).
+Every change to this policy is in its [history on GitHub](https://github.com/wodtracker/.github/commits/main/PRIVACY.md).
 
 ## Contact
 
-Questions or requests: please use [GitHub Discussions](https://github.com/wodtracker/.github/discussions) or [open an issue](https://github.com/wodtracker/.github/issues/new) in this repository, so the answer helps others too. Both are public.
+Questions or requests: please use [GitHub Discussions](https://github.com/wodtracker/.github/discussions) or [open an issue](https://github.com/wodtracker/.github/issues/new) in wodtracker/.github, so the answer helps others too. Both are public.
 
 For anything private, such as a request about your own data, email [peter@peterwood.dev](mailto:peter@peterwood.dev).
