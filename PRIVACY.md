@@ -1,6 +1,6 @@
 # Privacy
 
-What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-09.
+What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-11.
 
 We run WOD Tracker on servers we manage ourselves. We don't sell data, show ads, or use third-party analytics or trackers.
 
@@ -102,14 +102,14 @@ Every call to our service carries a request ID the app makes for each thing you 
 
 ## Accounts and sync
 
-The service that holds accounts and synced results is used by the Android app. What the app sends it is under [Android app](#android-app-not-yet-released) above. This is what the service stores and why.
+The service that holds accounts and synced results is used by the Android app, and by the website for downloading your data (see Exporting your data below). What the app sends it is under [Android app](#android-app-not-yet-released) above. This is what the service stores and why.
 
 - **Your account:** your email address, whether and when you verified it, and when the account was created. An account needs a verified email before it can sync.
 - **Your password, if you set one:** only a hash of it, never the password.
 - **Google sign-in, if you use it:** your Google account's ID and the email address in Google's sign-in token. The service checks that token with Google's public keys. It stores neither the token nor anything else from Google.
 - **Sessions:** each device you sign in on gets a session. We store only a hash of its token, with when it was created and last used. It expires 180 days after its last use. Signing out deletes it. Changing your password deletes your other sessions. Resetting your password deletes them all.
 - **Email codes:** to verify your email or reset your password, we email you a six-digit code. We store only a hash of it. It works for 15 minutes, and 5 wrong tries end it.
-- **Email goes through Resend,** an email delivery service. Resend receives your email address and the message: the code, when it expires and what to do if you didn't ask for it. The message has no images, links or tracking pixels. Resend keeps its own records of the emails it sends.
+- **Email goes through Resend,** an email delivery service. Resend receives your email address and the message. We send two kinds. A code email holds the code, when it expires and what to do if you didn't ask for it, and has no links. If we end your account, we send one more, which holds only the link to download your data (see Exporting your data below) and when it expires. Neither has images or tracking pixels. Resend never receives your results or custom workouts. Resend keeps its own records of the emails it sends.
 - **Your synced results:** the same fields the Android app keeps (the workout, the date, Rx or scaled, the score and its unit, optional notes up to 500 characters, and when it was saved and last edited) plus a random ID. A result can hold free text of up to 500 characters in place of a number score. For a result of one of your custom workouts, the workout is that workout's random ID.
 - **Your synced custom workouts:** the name, the optional description, the optional score type, when it was created and last edited, plus a random ID.
 - **Deleted results and custom workouts:** when you delete one, its score, written-out text, notes, name and description are deleted on the server. A marker stays, so your other devices learn it was deleted. A result's marker holds its ID, workout, score type, date, Rx or scaled, and times. A custom workout's holds its ID and times. Markers are deleted with your account.
@@ -117,7 +117,8 @@ The service that holds accounts and synced results is used by the Android app. W
 - **Rate limits:** to slow down password guessing and abuse, the service counts some requests per IP address and per email address, over the last hour at most. Email addresses are counted by a hash. The counts are kept in memory only, never written to disk or logs. Old counts are cleared as the service runs, and all are gone when it restarts.
 - **Error reports:** when a request fails with a server error, the service sends a report to GlitchTip, an error tracker we host ourselves. A report holds the error, where in our code it happened, the service's version and the request ID. It holds nothing about you or the request: no account, email, IP address, body, headers, cookies or query string. Database errors are cut down to a code first, because their text can quote a stored row. GlitchTip deletes reports after 90 days.
 - **Backups:** every night the whole database (accounts, password hashes, sessions, codes, results and custom workouts) is backed up to a storage server we manage. Only we can read the backups. We keep the 7 newest plus the 4 newest taken on a Sunday, so a backup is deleted after about four weeks. The storage server is itself backed up to another location. The storage server keeps its own copy of that backup for 10 days; after that the copy is held only at the other location, which deletes it after 6 months.
-- **Deleting your data:** deleting your account deletes your account, its sessions, its Google link, its codes and all your synced results and custom workouts at once. Copies in backups go as the backups age out, the last of them after about 6 months (see Backups). Logs and error reports hold nothing that ties them to your account. In the Android app you can delete your account. For a request about your own data, use the contact email below.
+- **Exporting your data:** when you are signed in, you can download your results and custom workouts in the Android app or on the website, as JSON, CSV or both, as you choose. The files go from our servers to you. No email or other service carries them. If we end your account (the terms say when we can), we make the same export and email a one-time download link to the account's email address. The link goes to our servers and expires after 7 days. The export files are deleted when it expires. The email holds only the link, never the data.
+- **Deleting your data:** deleting your account deletes your account, its sessions, its Google link, its codes and all your synced results and custom workouts at once. Copies in backups go as the backups age out, the last of them after about 6 months (see Backups). Logs and error reports hold nothing that ties them to your account. In the Android app you can delete your account. You can also ask us to delete your account and data, using the contact email below. We delete the live data right away, the same way as when you delete your account in the app. Backup copies are never used to restore a deleted account.
 
 ## Changes
 
