@@ -1,12 +1,25 @@
 # Privacy
 
-What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-11.
+What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-14.
 
 We run WOD Tracker on servers we manage ourselves. We don't sell data, show ads, or use third-party analytics or trackers.
 
+## Table of Contents
+
+How WOD Tracker handles your data on each website and app, and what the service behind them stores.
+
+| Section | What it covers |
+|---|---|
+| [Websites](#websites) | wodtracker.app, the workouts wiki and the roadmap: what they load and keep, and the access logs |
+| [my.wodtracker.app](#mywodtrackerapp) | The account site: what the browser keeps and sends, Download and Delete, Google sign-in and error reports |
+| [Android app (not yet released)](#android-app-not-yet-released) | What the app stores on the phone, its permissions, backup, crash reports and deleting your data |
+| [Accounts and sync](#accounts-and-sync) | What the service stores for accounts and synced results, its logs, backups, downloads and deletion |
+| [Changes](#changes) | Where the history of this policy is |
+| [Contact](#contact) | How to ask a question or make a request |
+
 ## Websites
 
-This covers [wodtracker.app](https://wodtracker.app), its [workouts wiki](https://wodtracker.app/workouts/) and [roadmap.wodtracker.app](https://roadmap.wodtracker.app).
+This covers [wodtracker.app](https://wodtracker.app), its [workouts wiki](https://wodtracker.app/workouts/) and [roadmap.wodtracker.app](https://roadmap.wodtracker.app). The account site, [my.wodtracker.app](https://my.wodtracker.app), has [its own section](#mywodtrackerapp).
 
 - **No accounts, cookies, analytics or ads.** The pages load nothing from other sites: fonts and scripts are served by us, and the sites' Content Security Policy blocks anything else.
 - **Your unit choice stays in your browser.** The lb/kg toggle on workout pages saves your choice in your browser's local storage. It is never sent to us. Clear it by clearing the site's data in your browser.
@@ -21,9 +34,61 @@ Like most websites, our servers record each request so we can keep the sites run
 | Each site's web server | IP address, date and time, request method, the page path (without the query string), response status and size, time taken, your browser's user agent, and a random request ID | Up to 100 MB of logs per site, deleting the oldest first |
 | Our proxy | IP address, date and time, the address requested, response status and size, the referring page, and your browser's user agent | Deleted after 14 days |
 
-The request ID is a random value that ties together the log lines for one request; it identifies the request, not you.
+The request ID is a random value that ties together the log lines for one request; it identifies the request, not you. The web server of [my.wodtracker.app](#mywodtrackerapp) logs the same fields and keeps the same amount.
 
 We use these logs only to troubleshoot and protect the sites. We don't combine them with other data or share them, unless the law requires it.
+
+## my.wodtracker.app
+
+[my.wodtracker.app](https://my.wodtracker.app) is the account site: you sign in with your WOD Tracker account and see your results, custom workouts and personal records in a browser. It only reads them. Results are logged in the Android app, and the site never sends results to us. What the service behind it stores is under [Accounts and sync](#accounts-and-sync) below.
+
+- **No analytics, ads or cookies.** The site sets no cookies, and its requests to our service carry none. Its fonts and scripts are served by us, and its Content Security Policy blocks everything else, apart from Google's sign-in script on the home page (see [Continue with Google](#continue-with-google)). The page can connect only to our service (api.wodtracker.app) and, when error reports are on, to our error tracker.
+- **Besides the framework it is built with, the site uses one library:** Sentry's browser library, for [error reports](#error-reports-from-the-site) to our own error tracker.
+- **The workout catalog is part of the site.** It is built into the pages, so the site doesn't download it from us.
+- **The History filter box stays in your browser.** What you type there is not sent or stored.
+- **Its web server keeps the same access log** as the other sites (see [Access logs](#access-logs)).
+
+### What your browser keeps
+
+- **Your session.** After you create an account, sign in, use Google sign-in or reset your password, the site saves the session token our service gave it in your browser's local storage, under the key `wodtracker.session`. It saves only the token: no email address, account details, results or custom workouts.
+- **Until when.** The token stays until you sign out (it is removed even if the call to end the session fails), our service answers that the session is no longer valid, or you delete your account. You can also remove it by clearing the site's data in your browser. The session on our service expires 180 days after its last use (see [Accounts and sync](#accounts-and-sync)). If your browser blocks local storage, the token is held in memory for that page only, so the next page asks you to sign in again.
+- **Everything else is in memory only.** Your account details, results and custom workouts are loaded when a page opens and are gone when it closes or you sign out. The site stores none of them, and asks the browser not to cache its calls to our service.
+- **Copy details** puts the error's Ref, request ID, time, address called, status and the site's version on your clipboard. It does this only when you press it.
+
+### What the site sends to our service
+
+Every call goes from your browser to api.wodtracker.app, and only the calls below are made.
+
+- **When a page opens with a stored session** (the password reset pages excepted): a check that the session is still good, which returns your account details.
+- **On the home page and a workout's page,** when signed in with a verified email: a request for all your results and custom workouts, in pages. A catalog workout's page asks for no custom workouts.
+- **When you submit a form or press a button:** your email address, password or email code for creating an account, signing in, verifying your email, resetting your password and changing your password; the Google ID token for Google sign-in; and the requests for Sign out, Download my data and Delete account.
+- **With each call:** the session token, when signed in, and a request ID the site makes for each thing you do (a random UUIDv7). It sends no cookies and no referring page. The service logs the request ID as [Accounts and sync](#accounts-and-sync) says. When something fails, the error screen shows the last 8 characters as `Ref XXXX-XXXX`, and Copy details is as above.
+- **The address of a page** can hold a workout's name (`?slug=fran`), the random ID of one of your custom workouts (`?custom=...`) or the page to return to after signing in (`?next=...`). The site's web server doesn't log what follows the `?`, but our proxy may, as [Websites](#websites) says. Your email address and password are never in an address.
+- **Nothing is logged:** the site writes nothing to your browser's console.
+
+### Download and delete on the account page
+
+- **Download my data.** On the account page (`/account/`), when your email is verified, you choose JSON, CSV or both, and the site asks our service for the file. The file is held in memory, handed to your browser as a download and dropped. The site keeps no copy, and what the file holds is under [Accounts and sync](#accounts-and-sync).
+- **Delete account.** The account page links to `/account/delete/`, which opens without signing in. It says what is deleted: your account and everything backed up to it. Signed out, it asks you to sign in first and brings you back. Signed in, it asks you to confirm, and then our service deletes your account as [Accounts and sync](#accounts-and-sync) describes under Deleting your data. The site removes the session token from your browser. Results already on your phones stay there.
+
+### Continue with Google
+
+- **When it appears.** Only on the signed-out home page (`my.wodtracker.app`), not on Sign in or Create account, and only when the site is built with a Google client ID. Without one there is no button and Google's script is never requested. Only that page's Content Security Policy allows anything from Google: its sign-in hosts, and inline styles, which Google's button needs. Scripts stay limited to ours and Google's sign-in script, and every other page keeps the policy described above.
+- **What Google receives.** The page requests Google's sign-in script from accounts.google.com as soon as the signed-out home page shows, before you press anything, and Google draws the button. Google receives those requests as any website would, and what its script and button do or keep is covered by [Google's privacy policy](https://policies.google.com/privacy).
+- **The ID token.** When you pick a Google account, Google hands the page an ID token. The site sends it only to api.wodtracker.app, which checks it with Google, and what the service stores is under [Accounts and sync](#accounts-and-sync). The site never logs, stores or reports the token: it is held in memory only, for the call and any retry.
+- **Signing out** also tells Google's script, when it is loaded, not to sign this browser in again by itself.
+
+### Error reports from the site
+
+- **Only when the site is built with the address of our error tracker.** Without it, the error-report library is never loaded and nothing is sent. When it is on, reports go to GlitchTip, an error tracker we host ourselves, using Sentry's browser library, and never to Sentry's servers. Opening a page sends nothing.
+- **What the site reports:**
+  - an uncaught error or unhandled promise failure in the page;
+  - a server error (5xx) from our service, an answer the site can't read or use, a call that times out, and any other failure while you are online.
+
+  It doesn't report being offline, an ended session, or errors you can fix yourself, such as a wrong password or code.
+- **What a report holds:** the error and where in the site's code it happened, the site's version (a git commit), that it is a production build, and for a failed call its request ID, method, route and status. Every report also holds the last 5 request IDs.
+- **What a report never holds:** request or response bodies, headers, cookies, query strings, tokens, passwords, email codes, email addresses, Google ID tokens, results or custom workouts. The site turns off the library's personal-data collection, tracing, session replay and trail of recent events, removes the page address, request details and user details from each report before it is sent, and cuts query strings out of error text. The library adds only its own bookkeeping, such as the time, a random event ID and its name and version.
+- **IP address:** a report reaches our error tracker over the internet, so the server sees your IP address like any request. How the tracker stores it, and how long reports are kept, is as for the Android app's reports (see [Crash and error reports](#crash-and-error-reports)).
 
 ## Android app (not yet released)
 
@@ -105,12 +170,12 @@ Every call to our service carries a request ID the app makes for each thing you 
 
 ## Accounts and sync
 
-The service that holds accounts and synced results is used by the Android app. What the app sends it is under [Android app](#android-app-not-yet-released) above. The page where the download link for an ended account opens is served by the service itself (see When we end an account below). This is what the service stores and why.
+The service that holds accounts and synced results is used by the Android app and by [my.wodtracker.app](#mywodtrackerapp). What the app sends it is under [Android app](#android-app-not-yet-released) above, and what the site sends it is under [my.wodtracker.app](#mywodtrackerapp). The page where the download link for an ended account opens is served by the service itself (see When we end an account below). This is what the service stores and why.
 
 - **Your account:** your email address, whether and when you verified it, and when the account was created. An account needs a verified email before it can sync.
 - **Your password, if you set one:** only a hash of it, never the password.
 - **Google sign-in, if you use it:** your Google account's ID and the email address in Google's sign-in token. The service checks that token with Google's public keys. It stores neither the token nor anything else from Google.
-- **Sessions:** each device you sign in on gets a session. We store only a hash of its token, with when it was created and last used. It expires 180 days after its last use. Signing out deletes it. Changing your password deletes your other sessions. Resetting your password deletes them all.
+- **Sessions:** each device or browser you sign in on gets a session. We store only a hash of its token, with when it was created and last used. It expires 180 days after its last use. Signing out deletes it. Changing your password deletes your other sessions. Resetting your password deletes them all.
 - **Email codes:** to verify your email or reset your password, we email you a six-digit code. We store only a hash of it. It works for 15 minutes, and 5 wrong tries end it.
 - **Email goes through Resend,** an email delivery service. Resend receives your email address and the message. We send two kinds. A code email holds the code, when it expires and what to do if you didn't ask for it, and has no links. If we end your account, we send one more, in plain text: a notice that the account has ended, one link to download your data and when the link expires. It holds none of your data, but Resend does receive the link. Neither kind has images or tracking, and Resend never receives your results or custom workouts. Resend keeps its own records of the emails it sends.
 - **Your synced results:** the same fields the Android app keeps (the workout, the date, Rx or scaled, the score and its unit, optional notes up to 500 characters, and when it was saved and last edited) plus a random ID. A result can hold free text of up to 500 characters in place of a number score. For a result of one of your custom workouts, the workout is that workout's random ID.
@@ -120,13 +185,13 @@ The service that holds accounts and synced results is used by the Android app. W
 - **Rate limits:** to slow down password guessing and abuse, the service counts some requests per IP address and per email address, over the last hour at most. Email addresses are counted by a hash. The counts are kept in memory only, never written to disk or logs. Old counts are cleared as the service runs, and all are gone when it restarts.
 - **Error reports:** when a request fails with a server error, the service sends a report to GlitchTip, an error tracker we host ourselves. A report holds the error, where in our code it happened, the service's version and the request ID. It holds nothing about you or the request: no account, email, IP address, body, headers, cookies or query string. Database errors are cut down to a code first, because their text can quote a stored row. GlitchTip deletes reports after 90 days.
 - **Backups:** every night the whole database (accounts, password hashes, sessions, codes, results and custom workouts) is backed up to a storage server we manage. Only we can read the backups. We keep the 7 newest plus the 4 newest taken on a Sunday, so a backup is deleted after about four weeks. The storage server is itself backed up to another location. The storage server keeps its own copy of that backup for 10 days; after that the copy is held only at the other location, which deletes it after 6 months.
-- **Downloading your data:** in the Android app, when you are signed in with a verified email, you can tap Download my data on the Account screen. You choose JSON, CSV or both. CSV and both come as one zip. The file holds your account ID and email address, and every result (with its notes and written-out score) and custom workout (with its name and description). Items you deleted are left out. Our service builds the file when you ask and sends it straight to the app. We store nothing, and no email or other service carries it.
+- **Downloading your data:** in the Android app (Download my data on the Account screen) or on my.wodtracker.app (Download my data on the account page), when you are signed in with a verified email, you can download your data. You choose JSON, CSV or both. CSV and both come as one zip. The file holds your account ID and email address, and every result (with its notes and written-out score) and custom workout (with its name and description). Items you deleted are left out. Our service builds the file when you ask and sends it straight to the app or your browser. We store nothing, and no email or other service carries it.
 - **When we end an account:** the terms say when we can. We do it ourselves, in this order. We sign the account out everywhere. We make the same export as one zip, with the JSON and CSV files. We save it on our server in storage of its own, outside the database. Only the service can read it. We email the account's email address a link to it. Once Resend accepts the email, we delete the account and its data, as under Deleting your data. If the email can't be sent, we delete the export and keep the account.
   - **The link** opens a page on api.wodtracker.app that loads nothing from other sites. The download is a button on that page. The link works once. We delete the files right after that download, or when the link expires 7 days after the account was ended, whichever comes first. We clear expired files within about an hour.
   - **The secret part of the link** comes after the `#` in the address, which browsers never send, so it is never in our server or proxy logs. We never store it, only a hash of it, which names the files.
   - **Backups:** the export files are not in the nightly database backups, and we leave them out of our other backups too.
   - **Logs and error reports** hold no email address, link, result or custom workout.
-- **Deleting your data:** deleting your account deletes your account, its sessions, its Google link, its codes and all your synced results and custom workouts at once. Copies in backups go as the backups age out, the last of them after about 6 months (see Backups). Logs and error reports hold nothing that ties them to your account. In the Android app you can delete your account. You can also ask us to delete your account and data, using the contact email below. We delete the live data right away, the same way as when you delete your account in the app. Backup copies are never used to restore a deleted account.
+- **Deleting your data:** deleting your account deletes your account, its sessions, its Google link, its codes and all your synced results and custom workouts at once. Copies in backups go as the backups age out, the last of them after about 6 months (see Backups). Logs and error reports hold nothing that ties them to your account. In the Android app, and on my.wodtracker.app, you can delete your account. You can also ask us to delete your account and data, using the contact email below. We delete the live data right away, the same way as when you delete your account in the app. Backup copies are never used to restore a deleted account.
 
 ## Changes
 
