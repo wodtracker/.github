@@ -1,6 +1,6 @@
 # Privacy
 
-What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-16.
+What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-17.
 
 We run WOD Tracker on servers we manage ourselves. We don't sell data, show ads, or use third-party analytics or trackers on our sites or in the app (our email delivery service, Resend, adds an open-tracking pixel to HTML emails; see [Accounts and sync](#accounts-and-sync)).
 
@@ -31,12 +31,13 @@ Like most websites, our servers record each request so we can keep the sites run
 
 | Logged by | Recorded | Kept |
 |---|---|---|
-| Each site's web server | IP address, date and time, request method, the page path (without the query string), response status and size, time taken, your browser's user agent, and a random request ID | Up to 100 MB of logs per site, deleting the oldest first |
+| Each site's web server | IP address, date and time, request method, the page path (without the query string), response status and size, time taken, your browser's user agent, the referring page, and a random request ID | Up to 100 MB of logs per site, deleting the oldest first |
 | Our proxy | IP address, date and time, the address requested, response status and size, the referring page, and your browser's user agent | Deleted after 14 days |
+| Our traffic summary (GoAccess) | Traffic summaries built from our web server and API logs: pages visited, status codes, referring pages, browser user agents, and visitor counts by IP address | Rolling 90 days; older days drop off automatically |
 
-The request ID is a random value that ties together the log lines for one request; it identifies the request, not you. The web server of [my.wodtracker.app](#mywodtrackerapp) logs the same fields and keeps the same amount.
+The request ID is a random value that ties together the log lines for one request; it identifies the request, not you. The web server of [my.wodtracker.app](#mywodtrackerapp) logs the same fields and keeps the same amount. GoAccess runs on our own server over those logs without browser scripts or cookies.
 
-We use these logs only to troubleshoot and protect the sites. We don't combine them with other data or share them, unless the law requires it.
+We use these logs and summaries only to understand traffic, troubleshoot and protect the sites. We don't combine them with other data or share them, unless the law requires it.
 
 ## my.wodtracker.app
 
@@ -181,7 +182,7 @@ The service that holds accounts and synced results is used by the Android app an
 - **Your synced results:** the same fields the Android app keeps (the workout, the date, Rx or scaled, the score and its unit, optional notes up to 500 characters, and when it was saved and last edited) plus a random ID. A result can hold free text of up to 500 characters in place of a number score. For a result of one of your custom workouts, the workout is that workout's random ID.
 - **Your synced custom workouts:** the name, the optional description, the optional score type, when it was created and last edited, plus a random ID.
 - **Deleted results and custom workouts:** when you delete one, its score, written-out text, notes, name and description are deleted on the server. A marker stays, so your other devices learn it was deleted. A result's marker holds its ID, workout, score type, date, Rx or scaled, and times. A custom workout's holds its ID and times. Markers are deleted with your account.
-- **Server logs:** one line per request: date and time, request method, the route (the path without the query string), response status, time taken and a random request ID. No IP address, account, email, token, code, note, result, written-out text, or custom workout name or description. The service's other log lines, such as errors, hold none of these either. Requests also pass through our proxy, which logs them as the [access logs](#access-logs) table says. The service's log is kept like each site's web server log: up to 100 MB, deleting the oldest first.
+- **Server logs:** one line per request: date and time, request method, the route (the path without the query string), response status, time taken and a random request ID. No IP address, account, email, token, code, note, result, written-out text, or custom workout name or description. The service's other log lines, such as errors, hold none of these either. Requests also pass through our proxy, which logs them as the [access logs](#access-logs) table says, and our traffic summary (GoAccess) reads these server logs as described there. The service's log is kept like each site's web server log: up to 100 MB, deleting the oldest first.
 - **Rate limits:** to slow down password guessing and abuse, the service counts some requests per IP address and per email address, over the last hour at most. Email addresses are counted by a hash. The counts are kept in memory only, never written to disk or logs. Old counts are cleared as the service runs, and all are gone when it restarts.
 - **Error reports:** when a request fails with a server error, the service sends a report to GlitchTip, an error tracker we host ourselves. A report holds the error, where in our code it happened, the service's version and the request ID. It holds nothing about you or the request: no account, email, IP address, body, headers, cookies or query string. Database errors are cut down to a code first, because their text can quote a stored row. GlitchTip deletes reports after 90 days.
 - **Backups:** every night the whole database (accounts, password hashes, sessions, codes, results, custom workouts and the deleted-account IDs below) is backed up to a storage server we manage. Only we can read the backups. We keep the 7 newest plus the 4 newest taken on a Sunday, so a backup is deleted after about four weeks. The storage server is itself backed up to another location. The storage server keeps its own copy of that backup for 10 days; after that the copy is held only at the other location, which deletes it after 6 months.
