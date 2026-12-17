@@ -7,8 +7,9 @@ The website, workouts wiki and roadmap come in a copper-and-black look, with lig
 | | |
 |---|---|
 | 🏠 Website | [wodtracker.app](https://wodtracker.app) |
-| 📖 Workouts wiki | [wodtracker.app/workouts](https://wodtracker.app/workouts/): the Girls, Hero WODs and lifts, with Rx standards, stimulus, scaling, tips and sources |
+| 📖 Workouts wiki | [wodtracker.app/workouts](https://wodtracker.app/workouts/): 174 benchmark workouts across the Girls (32), Hero WODs (50), Benchmarks (9), lifts (10) and Open workouts (73), with Rx standards, stimulus, scaling, tips, sources, and movement and equipment hubs |
 | 🔤 Glossary | [wodtracker.app/workouts/glossary](https://wodtracker.app/workouts/glossary): Rx, AMRAP, EMOM, 1RM and how each workout is scored |
+| 🧮 Calculators | [wodtracker.app/tools](https://wodtracker.app/tools/): free, ad-free 1RM calculator, barbell plate loader (lb and kg) and Murph pace planner that run locally in your browser |
 | 👤 My results | [my.wodtracker.app](https://my.wodtracker.app): sign in with your WOD Tracker account to see your history and your personal records for each workout, Rx and Scaled separately. Download your data or delete your account there too. Results you back up from the Android app show up there; the site only shows them |
 | 🗺️ Roadmap | [roadmap.wodtracker.app](https://roadmap.wodtracker.app): what's planned, in progress and done |
 | 📐 Architecture | [wodtracker.app/blueprint](https://wodtracker.app/blueprint): interactive system architecture explorer covering the Android app, web companion, sync API, database schema and release pipelines |
