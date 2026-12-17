@@ -1,6 +1,6 @@
 # Privacy
 
-What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-14.
+What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-16.
 
 We run WOD Tracker on servers we manage ourselves. We don't sell data, show ads, or use third-party analytics or trackers on our sites or in the app (our email delivery service, Resend, adds an open-tracking pixel to HTML emails; see [Accounts and sync](#accounts-and-sync)).
 
@@ -147,10 +147,10 @@ Every call to our service carries a request ID the app makes for each thing you 
 - **What the app reports:**
   - an uncaught crash;
   - the app freezing, when Android reports it as not responding. On Android 11 and later the report is sent the next time the app starts, and holds Android's record of where the app's threads were stuck (code locations only, no content);
-  - a response from our service that the app can't read;
+  - an unexpected error response (4xx or 5xx) from our service, or a response the app can't read;
   - from backup: a rejected upload (HTTP 422), downloaded rows the app can't store, and, once per backup run, an ID conflict (HTTP 409).
 
-  It doesn't report being offline, being signed out (401), or errors you can fix yourself. Server errors (5xx) are reported by the service itself.
+  It doesn't report being offline, timeouts or connection drops, being signed out (401), or errors you can fix yourself (such as a wrong password, invalid code, validation error or rate limit).
 - **What a report holds:** the error and where in the app it happened, the app version, whether it is a production or development build, and for a failed call its request ID, method, route and status. Every report also holds the last 5 request IDs. For a backup problem it holds the random IDs of the rows involved and the names of the fields or a reason, never what is in a row and never our service's error messages.
 - **What a report never holds:** request or response bodies, the sign-in header, tokens, passwords, email codes, email addresses, query strings or cookies. The app removes query strings from addresses, including inside messages and error text, and drops bodies, headers and cookies before sending. No screenshots, no view hierarchy, no performance tracing and no session tracking.
 - **What Sentry's library adds by itself,** even with its personal-data option off. We checked this against the library's source, version 8.67.0:
