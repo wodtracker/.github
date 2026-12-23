@@ -1,6 +1,6 @@
 # Privacy
 
-What WOD Tracker collects, why, and how long we keep it. Last updated December 23, 2026.
+What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-23.
 
 We run WOD Tracker on servers we manage ourselves. We don't sell data, show ads, or use third-party analytics or trackers on our sites or in the app (our email delivery service, Resend, adds an open-tracking pixel to HTML emails; see [Accounts and sync](#accounts-and-sync)).
 
