@@ -1,6 +1,6 @@
 # Privacy
 
-What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-17.
+What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-23.
 
 We run WOD Tracker on servers we manage ourselves. We don't sell data, show ads, or use third-party analytics or trackers on our sites or in the app (our email delivery service, Resend, adds an open-tracking pixel to HTML emails; see [Accounts and sync](#accounts-and-sync)).
 
@@ -60,6 +60,7 @@ We use these logs and summaries only to understand traffic, troubleshoot and pro
 
 Every call goes from your browser to api.wodtracker.app, and only the calls below are made.
 
+- **When a page opens:** an unauthenticated check for service notices such as maintenance alerts (`GET /v1/announcement`). Dismissing a notice banner stores only its ID and update timestamp in browser `sessionStorage` (cleared when the tab closes; no cookies).
 - **When a page opens with a stored session** (the password reset pages excepted): a check that the session is still good, which returns your account details.
 - **On the home page and a workout's page,** when signed in with a verified email: a request for all your results and custom workouts, in pages. A catalog workout's page asks for no custom workouts.
 - **When you submit a form or press a button:** your email address, password or email code for creating an account, signing in, verifying your email, resetting your password and changing your password; the Google ID token for Google sign-in; and the requests for Sign out, Download my data and Delete account.
@@ -173,7 +174,7 @@ Every call to our service carries a request ID the app makes for each thing you 
 
 The service that holds accounts and synced results is used by the Android app and by [my.wodtracker.app](#mywodtrackerapp). What the app sends it is under [Android app](#android-app-not-yet-released) above, and what the site sends it is under [my.wodtracker.app](#mywodtrackerapp). The page where the download link for an ended account opens is served by the service itself (see When we end an account below). This is what the service stores and why.
 
-- **Your account:** your email address, whether and when you verified it, and when the account was created. An account needs a verified email before it can sync.
+- **Your account:** your email address, whether and when you verified it, and when the account was created. An account needs a verified email before it can sync. Accounts may also be temporarily suspended (blocking sign-in and sync while keeping data intact) in addition to being ended or deleted. Support actions taken on an account (such as manual email verification, suspension, ending an account, or clearing pending codes or sessions) are recorded in a minimal audit log containing the random account ID, action, timestamp, and operator reason (with no email address, password, or workout content), automatically deleted after 190 days.
 - **Your password, if you set one:** only a hash of it, never the password.
 - **Google sign-in, if you use it:** your Google account's ID and the email address in Google's sign-in token. The service checks that token with Google's public keys. It stores neither the token nor anything else from Google.
 - **Sessions:** each device or browser you sign in on gets a session. We store only a hash of its token, with when it was created and last used. It expires 180 days after its last use. Signing out deletes it. Changing your password deletes your other sessions. Resetting your password deletes them all.
