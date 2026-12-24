@@ -103,11 +103,12 @@ The first version is built but not released. There is no Play Store listing, and
 - **Personal records are worked out on the phone.** The app finds your best result for each workout, Rx and scaled separately, from the results already saved. It stores nothing more for this.
 - **Your lb/kg choice stays on your phone.** It is saved in the app's settings and is not included in backups.
 - **The workout catalog is part of the app.** The app doesn't download it.
+- **Service notices:** when the app starts, it makes an unauthenticated check (`GET /v1/announcement`) to api.wodtracker.app for service notices such as maintenance alerts. Dismissing a notice saves only its ID and update timestamp in the app's local preferences on your phone (`announcement`, not sent back and not included in Android backups).
 - **No analytics, ads or trackers.** Besides AndroidX (including Jetpack Compose, Room, WorkManager and Credential Manager), kotlinx and OkHttp, the app uses Google's sign-in library for Sign in with Google and Sentry's Android library for crash reports. It sends crash reports only to our own error tracker, never to Sentry's servers.
 
 ### Permissions
 
-- **Two Android permissions:** `INTERNET` and `ACCESS_NETWORK_STATE`, which lets the app tell whether a network is available. The app talks only to our own service (api.wodtracker.app) for your account and backup, and, once crash reports are switched on, to our error tracker. Picking a Google account for Sign in with Google is done by Google Play services on your phone.
+- **Two Android permissions:** `INTERNET` and `ACCESS_NETWORK_STATE`, which lets the app tell whether a network is available. The app talks only to our own service (api.wodtracker.app) for service notices, your account and backup, and, once crash reports are switched on, to our error tracker. Picking a Google account for Sign in with Google is done by Google Play services on your phone.
 - **Nothing else.** Libraries ask for more (keeping the phone awake, running in the foreground, starting at boot, fingerprint and biometric checks), and we remove those requests. The app never starts when your phone does. Our build checks the permission list and fails if anything else is added, whether by our code or by a library.
 
 ### Your account (optional)
