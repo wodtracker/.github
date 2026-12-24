@@ -1,6 +1,6 @@
 # Privacy
 
-What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-23.
+What WOD Tracker collects, why, and how long we keep it. Last updated 2026-12-24.
 
 We run WOD Tracker on servers we manage ourselves. We don't sell data, show ads, or use third-party analytics or trackers on our sites or in the app (our email delivery service, Resend, adds an open-tracking pixel to HTML emails; see [Accounts and sync](#accounts-and-sync)).
 
@@ -23,6 +23,7 @@ This covers [wodtracker.app](https://wodtracker.app), its [workouts wiki](https:
 
 - **No accounts, cookies, analytics or ads.** The pages load nothing from other sites: fonts and scripts are served by us, and the sites' Content Security Policy blocks anything else.
 - **Your unit choice stays in your browser.** The lb/kg toggle on workout pages saves your choice in your browser's local storage. It is never sent to us. Clear it by clearing the site's data in your browser.
+- **Your theme choice stays in your browser.** The optional light/dark theme toggle on wodtracker.app and roadmap.wodtracker.app saves your preference (`light` or `dark`) in your browser's local storage under the key `wodtracker-theme`, and removes it when switched back to System. It sets no cookies and is never sent to us. Clear it by switching back to System or clearing the site's data in your browser.
 - **Search and filters stay in the page address.** Filtering the workouts wiki runs in your browser and updates the URL (for example `?q=fran`) without contacting us. If you reload or share a filtered page, each site's web server logs the page path only, not anything after the `?`. Our proxy keeps separate logs that this doesn't change, so it may still record the full address.
 
 ### Access logs
@@ -53,6 +54,7 @@ We use these logs and summaries only to understand traffic, troubleshoot and pro
 
 - **Your session.** After you create an account, sign in, use Google sign-in or reset your password, the site saves the session token our service gave it in your browser's local storage, under the key `wodtracker.session`. It saves only the token: no email address, account details, results or custom workouts.
 - **Until when.** The token stays until you sign out (it is removed even if the call to end the session fails), our service answers that the session is no longer valid, or you delete your account. You can also remove it by clearing the site's data in your browser. The session on our service expires 180 days after its last use (see [Accounts and sync](#accounts-and-sync)). If your browser blocks local storage, the token is held in memory for that page only, so the next page asks you to sign in again.
+- **Your theme choice.** Choosing light or dark with the theme toggle saves `light` or `dark` in your browser's local storage under the key `wodtracker-theme`, and removes it when returned to System. It is never sent to our service.
 - **Everything else is in memory only.** Your account details, results and custom workouts are loaded when a page opens and are gone when it closes or you sign out. The site stores none of them, and asks the browser not to cache its calls to our service.
 - **Copy details** puts the error's Ref, request ID, time, address called, status and the site's version on your clipboard. It does this only when you press it.
 
